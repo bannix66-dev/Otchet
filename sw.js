@@ -1,4 +1,4 @@
-const CACHE_NAME = 'integra-app-v2';
+const CACHE_NAME = 'integra-app-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -26,11 +26,27 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
+  const isHtml = event.request.mode === 'navigate' || event.request.url.endsWith('index.html');
+
   event.respondWith(
     fetch(event.request, { cache: 'no-store' })
-      .then((response) => {
+      .then(async (response) => {
         const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        const cache = await caches.open(CACHE_NAME);
+
+        if (isHtml) {
+          const cached = await cache.match(event.request);
+          if (cached) {
+            const oldText = await cached.text();
+            const newText = await response.clone().text();
+            if (oldText !== newText) {
+              const clientsList = await self.clients.matchAll({ type: 'window' });
+              clientsList.forEach((client) => client.postMessage({ type: 'RELOAD' }));
+            }
+          }
+        }
+
+        await cache.put(event.request, copy);
         return response;
       })
       .catch(() => caches.match(event.request))
