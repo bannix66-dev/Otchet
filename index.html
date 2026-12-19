@@ -237,6 +237,31 @@ return `${normalizeDecimalComma(trimmed)} мм`;
 }
 return trimmed;
 }
+function dateTimeError(value) {
+  if (!value) return "";
+  const parts = /^(\d{2})\.(\d{2})\.(\d{4}) (\d{2}):(\d{2})$/.exec(value);
+  if (!parts) return "Введите дату и время полностью: дд.мм.гггг чч:мм";
+  const [, day, month, year, hour, minute] = parts.map(Number);
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  if (!year || month < 1 || month > 12 || day < 1 || day > days[month - 1])
+    return "Такой даты нет. Проверьте день, месяц и год.";
+  if (hour > 23 || minute > 59) return "Укажите время от 00:00 до 23:59.";
+  return "";
+}
+
+function validateReportTimes() {
+  const start = els.timeStart, end = els.timeEnd;
+  start.setCustomValidity(dateTimeError(start.value));
+  end.setCustomValidity(dateTimeError(end.value));
+  if (!start.reportValidity() || !end.reportValidity()) return false;
+  const key = value => value.replace(/^(\d{2})\.(\d{2})\.(\d{4}) /, "$3$2$1");
+  if (start.value && end.value && key(end.value) < key(start.value)) {
+    end.setCustomValidity("Окончание не может быть раньше начала. Проверьте обе даты.");
+    return end.reportValidity();
+  }
+  return true;
+}
 function formatAutoDateTime(val, isDeleting = false) {
 const digits = (val || "").replace(/\D/g, "").slice(0, 12);
 if (!digits) return "";
@@ -419,6 +444,8 @@ refreshPreview();
 });
 els.operation.addEventListener("change", refreshPreview);
 els.master.addEventListener("input", (e) => {
+els.timeStart.setCustomValidity("");
+els.timeEnd.setCustomValidity("");
 const isDeleting = Boolean(e.inputType && e.inputType.startsWith("delete"));
 const raw = els.master.value;
 const formatted = isDeleting
@@ -533,6 +560,7 @@ refreshPreview();
 }
 });
 document.getElementById("btnShareMax").addEventListener("click", async () => {
+if (!validateReportTimes()) return;
 const text = buildReportText();
 if (window.AndroidBridge && typeof window.AndroidBridge.shareSystem === "function") {
 window.AndroidBridge.shareSystem(text);
@@ -573,6 +601,8 @@ els.devComment, els.npvComment
 ].forEach((input) => {
 input.value = "";
 });
+els.timeStart.setCustomValidity("");
+els.timeEnd.setCustomValidity("");
 els.npv.value = "0";
 els.operation.selectedIndex = 0;
 els.ocrType.selectedIndex = 0;
@@ -827,6 +857,7 @@ window.location.reload();
     if (!copyBtn || copyBtn.dataset.bound === '1') return;
     copyBtn.dataset.bound = '1';
     copyBtn.addEventListener('click', async () => {
+      if (!validateReportTimes()) return;
       const text = typeof buildReportText === 'function' ? buildReportText() : '';
       try {
         await navigator.clipboard.writeText(text);
