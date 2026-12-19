@@ -444,8 +444,6 @@ refreshPreview();
 });
 els.operation.addEventListener("change", refreshPreview);
 els.master.addEventListener("input", (e) => {
-els.timeStart.setCustomValidity("");
-els.timeEnd.setCustomValidity("");
 const isDeleting = Boolean(e.inputType && e.inputType.startsWith("delete"));
 const raw = els.master.value;
 const formatted = isDeleting
@@ -501,20 +499,57 @@ el.setSelectionRange(nextPos, nextPos);
 refreshPreview();
 });
 });
+function datePrefixError(digits) {
+  const n = digits.length;
+  const day = Number(digits.slice(0, 2));
+  if ((n === 1 && day > 3) || (n >= 2 && (day < 1 || day > 31)))
+    return "День должен быть от 01 до 31";
+  if (n === 3 && digits[2] > "1") return "Месяц должен быть от 01 до 12";
+  if (n >= 4) {
+    // Assume a leap year until all four year digits are known.
+    const year = n >= 8 ? digits.slice(4, 8) : "2000";
+    const error = dateTimeError(formatAutoDateTime(digits.slice(0, 4) + year + "0000"));
+    if (error) return error;
+  }
+  if ((n === 9 && digits[8] > "2") || (n >= 10 && Number(digits.slice(8, 10)) > 23))
+    return "Часы должны быть от 00 до 23";
+  if (n >= 11 && digits[10] > "5") return "Минуты должны быть от 00 до 59";
+  if (n > 12) return "Дата и время уже заполнены";
+  return "";
+}
+
 document.querySelectorAll(".datetime-field").forEach((el) => {
-el.addEventListener("input", (e) => {
-const isDeleting = Boolean(e.inputType && e.inputType.startsWith("delete"));
-if (isDeleting) {
-refreshPreview();
-return;
-}
-const nextVal = formatAutoDateTime(el.value, false);
-if (el.value !== nextVal) {
-el.value = nextVal;
-el.setSelectionRange(nextVal.length, nextVal.length);
-}
-refreshPreview();
-});
+  let previous = el.value, start = 0, end = 0;
+  el.addEventListener("beforeinput", () => {
+    previous = el.value;
+    start = el.selectionStart;
+    end = el.selectionEnd;
+  });
+  el.addEventListener("input", (e) => {
+    els.timeStart.setCustomValidity("");
+    els.timeEnd.setCustomValidity("");
+    const deleting = e.inputType && e.inputType.startsWith("delete");
+    const digits = el.value.replace(/\D/g, "");
+    const error = datePrefixError(digits);
+    if (error && !deleting) {
+      el.value = previous;
+      el.setSelectionRange(start, end);
+      showToast(error);
+      return;
+    }
+    if (!deleting) {
+      const pos = el.selectionStart;
+      const count = el.value.slice(0, pos).replace(/\D/g, "").length;
+      const formatted = formatAutoDateTime(digits);
+      if (el.value !== formatted) {
+        el.value = formatted;
+        const cursor = formatAutoDateTime(digits.slice(0, count)).length;
+        el.setSelectionRange(cursor, cursor);
+      }
+    }
+    previous = el.value;
+    refreshPreview();
+  });
 });
 els.npv.addEventListener("input", () => {
 const pos = els.npv.selectionStart;
