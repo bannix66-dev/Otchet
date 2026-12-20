@@ -1,9 +1,11 @@
-const CACHE_NAME = 'integra-app-v5';
+const CACHE_PREFIX = 'otchet-' + self.registration.scope + '-';
+const CACHE_NAME = CACHE_PREFIX + 'v6';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.png'
+  './icon.png',
+  './icon-192.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -27,7 +29,7 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) =>
         Promise.all(
-          keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+          keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map((key) => caches.delete(key))
         )
       )
       .then(() => self.clients.claim())
@@ -44,7 +46,7 @@ self.addEventListener('fetch', (event) => {
   // Для иконок, манифеста и статики — только кэш (в интернет не стучимся)
   if (!isHtml) {
     event.respondWith(
-      caches.match(event.request).then((cached) => cached || fetch(event.request))
+      caches.match(event.request, {cacheName: CACHE_NAME}).then((cached) => cached || fetch(event.request))
     );
     return;
   }

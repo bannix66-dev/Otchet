@@ -715,6 +715,7 @@ window.location.reload();
 
   let deferredPrompt = null;
   let promptInFlight = false;
+  let installed = false;
 
   const applyStandaloneState = () => {
     document.documentElement.classList.add('is-standalone-app');
@@ -736,16 +737,16 @@ window.location.reload();
       /iPad|iPhone|iPod/.test(ua) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-    if (isIOS) return { id: 'ios', name: 'Safari (iOS)', hasNativePrompt: false };
-    if (/OPR|OPT|OPiOS/i.test(ua)) return { id: 'opera', name: 'Opera', hasNativePrompt: false };
-    if (/YaBrowser/i.test(ua)) return { id: 'yandex', name: 'Яндекс Браузер', hasNativePrompt: true };
-    if (/SamsungBrowser/i.test(ua)) return { id: 'samsung', name: 'Samsung Internet', hasNativePrompt: true };
-    if (/EdgA|EdgiOS|Edg\//i.test(ua)) return { id: 'edge', name: 'Microsoft Edge', hasNativePrompt: true };
-    if (/Firefox|FxiOS/i.test(ua)) return { id: 'firefox', name: 'Firefox', hasNativePrompt: false };
-    if (/CriOS/i.test(ua)) return { id: 'chrome-ios', name: 'Chrome (iOS)', hasNativePrompt: false };
-    if (/Chrome|Chromium/i.test(ua)) return { id: 'chromium', name: 'Chrome', hasNativePrompt: true };
-    if (/Safari/i.test(ua)) return { id: 'safari', name: 'Safari', hasNativePrompt: false };
-    return { id: 'other', name: 'браузер', hasNativePrompt: false };
+    if (isIOS) return { id: 'ios', name: 'Safari (iOS)' };
+    if (/OPR|OPT|OPiOS/i.test(ua)) return { id: 'opera', name: 'Opera' };
+    if (/YaBrowser/i.test(ua)) return { id: 'yandex', name: 'Яндекс Браузер' };
+    if (/SamsungBrowser/i.test(ua)) return { id: 'samsung', name: 'Samsung Internet' };
+    if (/EdgA|EdgiOS|Edg\//i.test(ua)) return { id: 'edge', name: 'Microsoft Edge' };
+    if (/Firefox|FxiOS/i.test(ua)) return { id: 'firefox', name: 'Firefox' };
+    if (/CriOS/i.test(ua)) return { id: 'chrome-ios', name: 'Chrome (iOS)' };
+    if (/Chrome|Chromium/i.test(ua)) return { id: 'chromium', name: 'Chrome' };
+    if (/Safari/i.test(ua)) return { id: 'safari', name: 'Safari' };
+    return { id: 'other', name: 'браузер' };
   };
 
   const browser = detectBrowser();
@@ -779,6 +780,7 @@ window.location.reload();
   };
 
   const showBannerAlways = () => {
+    if (installed) return;
     if (getStandaloneState()) {
       applyStandaloneState();
       return;
@@ -806,13 +808,8 @@ window.location.reload();
       setBannerMessage('Установите приложение на рабочий стол для быстрого доступа.');
       return;
     }
-    if (browser.hasNativePrompt) {
-      if (bannerBtn) bannerBtn.textContent = 'Установить';
-      setBannerMessage('Установите приложение на рабочий стол (если окно не откроется — подскажем шаги).');
-      return;
-    }
     if (bannerBtn) bannerBtn.textContent = 'Инструкция';
-    setBannerMessage(`В ${browser.name} автоустановка недоступна — откройте шаги добавления ярлыка.`);
+    setBannerMessage('Добавьте приложение на главный экран через меню браузера.');
   };
 
   const refreshSw = async () => {
@@ -824,6 +821,7 @@ window.location.reload();
   };
 
   window.addEventListener('beforeinstallprompt', (e) => {
+    if (isSafariBrowser || installed || typeof e.prompt !== 'function') return;
     e.preventDefault();
     if (getStandaloneState()) {
       applyStandaloneState();
@@ -847,27 +845,26 @@ window.location.reload();
     if (promptInFlight) return;
     promptInFlight = true;
 
+    const event = deferredPrompt;
+    deferredPrompt = null;
     try {
-      if (deferredPrompt) {
-        const promptEvent = deferredPrompt;
-        deferredPrompt = null;
-        promptEvent.prompt();
-        const choice = await promptEvent.userChoice.catch(() => null);
-        if (choice?.outcome === 'accepted' && typeof showToast === 'function') {
-          showToast('Ярлык добавляется на рабочий стол');
-        }
-        syncButtonForState();
-        showBannerAlways();
+      if (!event) {
+        setBannerMessage(getGuideText());
         return;
       }
-
-      await refreshSw();
-      const guide = getGuideText();
-      setBannerMessage(guide);
-      if (typeof showToast === 'function') showToast(guide);
+      const result = await event.prompt();
+      const choice = result?.outcome ? result : await event.userChoice;
+      if (installed) return;
+      syncButtonForState();
+      if (choice?.outcome === 'accepted') {
+        setBannerMessage('Установка началась.');
+        if (bannerBtn) bannerBtn.style.display = 'none';
+      }
+    } catch {
+      syncButtonForState();
+      if (!deferredPrompt) setBannerMessage(getGuideText());
     } finally {
       promptInFlight = false;
-      showBannerAlways();
     }
   });
 
@@ -876,13 +873,10 @@ window.location.reload();
   });
 
   window.addEventListener('appinstalled', () => {
+    if (isSafariBrowser) return;
+    installed = true;
     deferredPrompt = null;
-    if (getStandaloneState()) {
-      applyStandaloneState();
-    } else {
-      syncButtonForState();
-      showBannerAlways();
-    }
+    if (banner) banner.style.display = 'none';
   });
 
   const init = () => {
