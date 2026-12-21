@@ -430,7 +430,7 @@ const lines = [
 `Vпр. план: ${normalizeDecimalComma(els.vPlan.value)} м³`,
 `Vпр. факт: ${normalizeDecimalComma(els.vFact.value)} м³`,
 `Циркуляция: ${getRadioValue("circulation", "+")}`,
-`Цкод: ${ckodText}`,
+...(ckodMode === "Без цкода" ? [] : [`Цкод: ${ckodText}`]),
 `Выход: ${els.ocrType.value} ${normalizeDecimalComma(els.ocrVol.value)} м³, ${normalizeDecimalComma(els.ocrDens.value)} г/см³`,
 `Время начала: ${formatAutoDateTime(els.timeStart.value).trim()}`,
 `Время окончания: ${formatAutoDateTime(els.timeEnd.value).trim()}`,
