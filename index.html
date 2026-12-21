@@ -412,9 +412,7 @@ refreshPreview();
 function buildReportText() {
 const ckodMode = getRadioValue("ckod", "+");
 const returnVolFormatted = normalizeDecimalComma(els.ckodReturnVol.value);
-const ckodText = returnVolFormatted
-? `${ckodMode}, Возврат ${returnVolFormatted} м³`
-: ckodMode;
+const ckodText = [ckodMode === "Без цкода" ? "" : ckodMode, returnVolFormatted ? `Возврат ${returnVolFormatted} м³` : ""].filter(Boolean).join(", ");
 const lines = [
 `Флот: ${sanitizeDigitsOnly(els.fleet.value)}`,
 `Заказчик: ${els.customer.value.trim()}`,
@@ -430,7 +428,7 @@ const lines = [
 `Vпр. план: ${normalizeDecimalComma(els.vPlan.value)} м³`,
 `Vпр. факт: ${normalizeDecimalComma(els.vFact.value)} м³`,
 `Циркуляция: ${getRadioValue("circulation", "+")}`,
-...(ckodMode === "Без цкода" ? [] : [`Цкод: ${ckodText}`]),
+ckodText ? `Цкод: ${ckodText}` : "Цкод:",
 `Выход: ${els.ocrType.value} ${normalizeDecimalComma(els.ocrVol.value)} м³, ${normalizeDecimalComma(els.ocrDens.value)} г/см³`,
 `Время начала: ${formatAutoDateTime(els.timeStart.value).trim()}`,
 `Время окончания: ${formatAutoDateTime(els.timeEnd.value).trim()}`,
