@@ -74,7 +74,7 @@ button.btn-primary:hover{background:#baff5a}
 .ckod-row>.radio-item input[type=radio]{flex:0 0 auto;width:clamp(12px,3.7vw,15px);height:clamp(12px,3.7vw,15px)}
 .ckod-row>.ckod-return-wrap{min-width:0;width:100%}
 .ckod-row .ckod-return-inline{min-width:0;padding:0 clamp(4px,1.5vw,10px)!important}
-</style></head><body><div class="container"><div class="card"><div class="header-bar"><h1 class="header-title">Отчёт о работе</h1></div><div class="install-banner" id="installBanner" role="region" aria-label="Установка приложения"><span id="installBannerText">Установите приложение на рабочий стол для быстрого доступа.</span><div class="install-banner-actions"><button type="button" class="install-btn" id="installBannerBtn">Установить</button><button type="button" class="install-dismiss" id="installDismissBtn" aria-label="Закрыть">✕</button></div></div><div class="form-body"><div class="field-group"><label for="fleet">Флот (запоминается):</label><select id="fleet" aria-label="Флот"></select></div><div class="field-group"><label for="customer">Заказчик:</label><select id="customer" aria-label="Заказчик"></select></div><div class="field-group"><label for="master">Ф.И.О. мастера (запоминается):</label><input id="master" type="text" autocapitalize="words" placeholder="Фамилия И.О." autocomplete="off" /></div><div class="field-group"><label for="field">Месторождение:</label><input id="field" type="text" placeholder="" /></div><div class="field-group"><label for="contractor">Подрядчик по бурению:</label><select id="contractor" aria-label="Подрядчик по бурению"></select></div><div class="row-2"><div class="field-group"><label for="pad">Куст:</label><input id="pad" type="text" placeholder="№ куста" /></div><div class="field-group"><label for="well">Скважина:</label><input id="well" type="text" placeholder="№ скважины" /></div></div><div class="field-group"><label for="operation">Что цементируем?</label><select id="operation" aria-label="Что цементируем?"></select></div><div class="field-group"><label for="depth">Забой:</label><input id="depth" type="text" placeholder="" class="decimal-field" /></div><div class="row-2"><div class="field-group"><label for="pr">Рр (Атм):</label><input id="pr" type="text" inputmode="decimal" placeholder="" class="decimal-field" /></div><div class="field-group"><label for="pstop">Рстоп (Атм):</label><input id="pstop" type="text" inputmode="decimal" placeholder="" class="decimal-field" /></div></div><div class="row-2"><div class="field-group"><label for="vPlan">Vпр. план (м³):</label><input id="vPlan" type="text" inputmode="decimal" placeholder="" class="decimal-field" /></div><div class="field-group"><label for="vFact">Vпр. факт (м³):</label><input id="vFact" type="text" inputmode="decimal" placeholder="" class="decimal-field" /></div></div><div class="field-group"><label>Циркуляция:</label><div class="radio-row"><label class="radio-item"><input type="radio" name="circulation" value="+" checked /> +</label><label class="radio-item"><input type="radio" name="circulation" value="-" /> -</label><label class="radio-item"><input type="radio" name="circulation" value="частичная" /> частичная</label></div></div><div class="field-group"><label>Цкод:</label><div class="radio-row ckod-row"><label class="radio-item"><input type="radio" name="ckod" value="+" checked /> +</label><label class="radio-item"><input type="radio" name="ckod" value="-" /> -</label><label class="radio-item"><input type="radio" name="ckod" value="Без цкода" /> Без цкода</label><div class="ckod-return-wrap"><label for="ckodReturnVol" class="sub-label">Возврат</label><input
+</style><style>.report-tabs{display:flex;gap:8px;padding:12px 22px 0}.report-tabs button{flex:1;padding:10px 4px;border:1px solid var(--navy);border-radius:9px;background:#edf4f8;color:var(--navy-dark);font:600 14px inherit;cursor:pointer}.report-tabs button[aria-selected=true]{background:var(--navy);color:white;border-bottom:3px solid var(--lime)}.form-body[hidden]{display:none!important}</style></head><body><div class="container"><div class="card"><div class="header-bar"><h1 class="header-title">Отчёт о работе</h1></div><div class="install-banner" id="installBanner" role="region" aria-label="Установка приложения"><span id="installBannerText">Установите приложение на рабочий стол для быстрого доступа.</span><div class="install-banner-actions"><button type="button" class="install-btn" id="installBannerBtn">Установить</button><button type="button" class="install-dismiss" id="installDismissBtn" aria-label="Закрыть">✕</button></div></div><div class="report-tabs" role="tablist"><button type="button" id="tab_main" role="tab" aria-selected="true">Цементирование</button><button type="button" id="tab_rir" role="tab" aria-selected="false">РИР</button></div><div class="form-body" id="main_panel"><div class="field-group"><label for="fleet">Флот (запоминается):</label><select id="fleet" aria-label="Флот"></select></div><div class="field-group"><label for="customer">Заказчик:</label><select id="customer" aria-label="Заказчик"></select></div><div class="field-group"><label for="master">Ф.И.О. мастера (запоминается):</label><input id="master" type="text" autocapitalize="words" placeholder="Фамилия И.О." autocomplete="off" /></div><div class="field-group"><label for="field">Месторождение:</label><input id="field" type="text" placeholder="" /></div><div class="field-group"><label for="contractor">Подрядчик по бурению:</label><select id="contractor" aria-label="Подрядчик по бурению"></select></div><div class="row-2"><div class="field-group"><label for="pad">Куст:</label><input id="pad" type="text" placeholder="№ куста" /></div><div class="field-group"><label for="well">Скважина:</label><input id="well" type="text" placeholder="№ скважины" /></div></div><div class="field-group"><label for="operation">Что цементируем?</label><select id="operation" aria-label="Что цементируем?"></select></div><div class="field-group"><label for="depth">Забой:</label><input id="depth" type="text" placeholder="" class="decimal-field" /></div><div class="row-2"><div class="field-group"><label for="pr">Рр (Атм):</label><input id="pr" type="text" inputmode="decimal" placeholder="" class="decimal-field" /></div><div class="field-group"><label for="pstop">Рстоп (Атм):</label><input id="pstop" type="text" inputmode="decimal" placeholder="" class="decimal-field" /></div></div><div class="row-2"><div class="field-group"><label for="vPlan">Vпр. план (м³):</label><input id="vPlan" type="text" inputmode="decimal" placeholder="" class="decimal-field" /></div><div class="field-group"><label for="vFact">Vпр. факт (м³):</label><input id="vFact" type="text" inputmode="decimal" placeholder="" class="decimal-field" /></div></div><div class="field-group"><label>Циркуляция:</label><div class="radio-row"><label class="radio-item"><input type="radio" name="circulation" value="+" checked /> +</label><label class="radio-item"><input type="radio" name="circulation" value="-" /> -</label><label class="radio-item"><input type="radio" name="circulation" value="частичная" /> частичная</label></div></div><div class="field-group"><label>Цкод:</label><div class="radio-row ckod-row"><label class="radio-item"><input type="radio" name="ckod" value="+" checked /> +</label><label class="radio-item"><input type="radio" name="ckod" value="-" /> -</label><label class="radio-item"><input type="radio" name="ckod" value="Без цкода" /> Без цкода</label><div class="ckod-return-wrap"><label for="ckodReturnVol" class="sub-label">Возврат</label><input
                 id="ckodReturnVol"
                 type="text"
                 inputmode="decimal"
@@ -949,5 +949,142 @@ window.location.reload();
   if (document.readyState === 'loading') {
     window.addEventListener('DOMContentLoaded', initIosCopy);
   }
+})();
+</script><template id="rir_template"><div class="form-body" id="rir_panel" hidden><div class="field-group"><label for="rir_fleet">Флот (запоминается):</label><select aria-label="Флот" id="rir_fleet"></select></div><div class="field-group"><label for="rir_customer">Заказчик:</label><select aria-label="Заказчик" id="rir_customer"></select></div><div class="field-group"><label for="rir_master">Ф.И.О. мастера (запоминается):</label><input autocapitalize="words" autocomplete="off" id="rir_master" placeholder="Фамилия И.О." type="text"/></div><div class="field-group"><label for="rir_field">Месторождение:</label><input id="rir_field" placeholder="" type="text"/></div><div class="field-group"><label for="rir_contractor">Подрядчик по бурению:</label><select aria-label="Подрядчик по бурению" id="rir_contractor"></select></div><div class="row-2"><div class="field-group"><label for="rir_pad">Куст:</label><input id="rir_pad" placeholder="№ куста" type="text"/></div><div class="field-group"><label for="rir_well">Скважина:</label><input id="rir_well" placeholder="№ скважины" type="text"/></div></div><div class="field-group"><label>Операция:</label><input type="text" value="РИР" readonly></div><div class="row-2"><div class="field-group"><label for="rir_pr">Рр (Атм):</label><input class="decimal-field" id="rir_pr" inputmode="decimal" placeholder="" type="text"/></div><div class="field-group"><label for="rir_pstop">Рстоп (Атм):</label><input class="decimal-field" id="rir_pstop" inputmode="decimal" placeholder="" type="text"/></div></div><div class="row-2"><div class="field-group"><label for="rir_vPlan">Vпр. план (м³):</label><input class="decimal-field" id="rir_vPlan" inputmode="decimal" placeholder="" type="text"/></div><div class="field-group"><label for="rir_vFact">Vпр. факт (м³):</label><input class="decimal-field" id="rir_vFact" inputmode="decimal" placeholder="" type="text"/></div></div><div class="field-group"><label>Смесь:</label><div class="row-3"><div><label for="rir_material" class="sub-label">Тип смеси</label><input id="rir_material" type="text"></div><div><label for="rir_vol" class="sub-label">Объем (м³)</label><input id="rir_vol" type="text" inputmode="decimal" class="decimal-field"></div><div><label for="rir_dens" class="sub-label">Плотность (г/см³)</label><input id="rir_dens" type="text" inputmode="decimal" class="decimal-field"></div></div></div><div class="field-group"><label for="rir_start">Время начала (дд.мм.гггг чч:мм):</label><input id="rir_start" type="text" inputmode="numeric" placeholder="" class="datetime-field"><div class="hint-inline">Точки, пробел и двоеточие подставляются автоматически при наборе цифр</div></div><div class="field-group"><label for="rir_end">Время окончания (дд.мм.гггг чч:мм):</label><input id="rir_end" type="text" inputmode="numeric" placeholder="" class="datetime-field"><div class="hint-inline">Точки, пробел и двоеточие подставляются автоматически при наборе цифр</div></div><div class="field-group"><label for="rir_approach">Подход:</label><input id="rir_approach" type="text"></div><div class="field-group"><label for="rir_comment">Комментарий:</label><textarea id="rir_comment" class="auto-grow" rows="1"></textarea></div><div class="actions"><button type="button" class="action-btn btn-primary" id="rir_share">ПОДЕЛИТЬСЯ ОТЧЕТОМ</button><button type="button" class="action-btn btn-secondary" id="rir_copy">Скопировать для отправки</button><button type="button" class="action-btn btn-secondary" id="rir_clear">Очистить поля (кроме Флота и ФИО)</button></div><div class="preview-box"><div class="preview-title">Предпросмотр текста отчета</div><pre id="rir_preview"></pre></div></div></template><script>
+(()=>{
+const $=id=>document.getElementById(id);
+$('main_panel').after($('rir_template').content.cloneNode(true));
+const r=id=>$('rir_'+id), val=id=>r(id).value.trim();
+r("master").addEventListener("input", (e) => {
+const isDeleting = Boolean(e.inputType && e.inputType.startsWith("delete"));
+const raw = r("master").value;
+const formatted = isDeleting
+? raw.replace(/([а-яА-ЯёЁa-zA-Z])\.\s+([а-яА-ЯёЁa-zA-Z])/g, "$1.$2")
+: formatMasterFio(raw);
+if (r("master").value !== formatted) {
+r("master").value = formatted;
+r("master").setSelectionRange(formatted.length, formatted.length);
+}
+try { localStorage.setItem(STORAGE_MASTER, formatMasterFioStrict(formatted)); } catch (_) {}
+preview();
+});
+r("master").addEventListener("blur", () => {
+const strict = formatMasterFioStrict(r("master").value);
+if (r("master").value !== strict) {
+r("master").value = strict;
+}
+try { localStorage.setItem(STORAGE_MASTER, strict); } catch (_) {}
+preview();
+});
+r("master").addEventListener("blur",()=>{$("master").value=r("master").value;refreshPreview();});
+const shared=['fleet','customer','master','contractor'];
+for(const id of shared){if(r(id).tagName==='SELECT')r(id).innerHTML=$(id).innerHTML;r(id).value=$(id).value;for(const [a,b] of [[r(id),$(id)],[$(id),r(id)]]){a.addEventListener('input',()=>{b.value=a.value;if(a===r(id))b.dispatchEvent(new Event('change'));refreshPreview();preview();});a.addEventListener('change',()=>{b.value=a.value;if(a===r(id)&&id!=='master')b.dispatchEvent(new Event('change'));if(a===r(id)&&id==='master'){try{localStorage.setItem(STORAGE_MASTER,formatMasterFioStrict(a.value));}catch(_){}}refreshPreview();preview();});}}
+const dec=id=>normalizeDecimalComma(val(id));
+function report(){return [`Флот: ${val('fleet')}`,`Заказчик: ${val('customer')}`,`Ф.И.О. мастера: ${formatMasterFioStrict(val('master'))}`,`Месторождение: ${val('field')}`,`Подрядчик по бурению: ${val('contractor')}`,`Куст: ${val('pad')}`,`Скважина: ${val('well')}`,'Операция: РИР',`Рр: ${dec('pr')} Атм`,`Рстоп: ${dec('pstop')} Атм`,`Vпр. план: ${dec('vPlan')} м³`,`Vпр. факт: ${dec('vFact')} м³`,`Смесь: ${val('material')} ${dec('vol')} м³, ${dec('dens')} г/см³`,`Время начала: ${val('start')}`,`Время окончания: ${val('end')}`,`Подход: ${val('approach')}`,`Комментарий: ${val('comment')}`].join('\n');}
+function preview(){const comment=r('comment');comment.style.height='auto';comment.style.height=Math.max(41,comment.scrollHeight+comment.offsetHeight-comment.clientHeight)+'px';r('preview').textContent=report();for(const id of shared)if(r(id).tagName==='SELECT')r(id).classList.toggle('placeholder-selected',!val(id));}
+$("rir_panel").querySelectorAll(".decimal-field").forEach((el) => {
+el.addEventListener("beforeinput", (e) => {
+if (e.data && /[^\d]/.test(e.data)) {
+e.preventDefault();
+const val = el.value;
+const start = el.selectionStart ?? val.length;
+const end = el.selectionEnd ?? val.length;
+const before = val.slice(0, start);
+const after = val.slice(end);
+if (/\d/.test(before) && !before.includes(",") && !after.includes(",")) {
+el.value = before + "," + after;
+const nextPos = start + 1;
+el.setSelectionRange(nextPos, nextPos);
+preview();
+}
+}
+});
+el.addEventListener("input", () => {
+let val = el.value;
+const pos = el.selectionStart;
+if (/[^\d,]/.test(val)) {
+val = val.replace(/[^\d]+/g, (m, offset) => (offset > 0 && /\d/.test(val.slice(0, offset)) ? "," : ""));
+const firstComma = val.indexOf(",");
+if (firstComma !== -1) {
+val = val.slice(0, firstComma + 1) + val.slice(firstComma + 1).replace(/,/g, "");
+}
+el.value = val;
+if (typeof pos === "number") {
+const nextPos = Math.min(pos, el.value.length);
+el.setSelectionRange(nextPos, nextPos);
+}
+}
+preview();
+});
+});
+function datePrefixError(digits) {
+  const n = digits.length;
+  const day = Number(digits.slice(0, 2));
+  if ((n === 1 && day > 3) || (n >= 2 && (day < 1 || day > 31)))
+    return "День должен быть от 01 до 31";
+  if (n === 3 && digits[2] > "1") return "Месяц должен быть от 01 до 12";
+  if (n >= 4) {
+    // Assume a leap year until all four year digits are known.
+    const year = n >= 8 ? digits.slice(4, 8) : "2000";
+    const error = dateTimeError(formatAutoDateTime(digits.slice(0, 4) + year + "0000"));
+    if (error) return error;
+  }
+  if ((n === 9 && digits[8] > "2") || (n >= 10 && Number(digits.slice(8, 10)) > 23))
+    return "Часы должны быть от 00 до 23";
+  if (n >= 11 && digits[10] > "5") return "Минуты должны быть от 00 до 59";
+  if (n > 12) return "Дата и время уже заполнены";
+  return "";
+}
+
+$("rir_panel").querySelectorAll(".datetime-field").forEach((el) => {
+  let previous = el.value, start = 0, end = 0;
+  el.addEventListener("beforeinput", () => {
+    previous = el.value;
+    start = el.selectionStart;
+    end = el.selectionEnd;
+  });
+  el.addEventListener("input", (e) => {
+    r("start").setCustomValidity("");
+    r("end").setCustomValidity("");
+    const deleting = e.inputType && e.inputType.startsWith("delete");
+    const digits = el.value.replace(/\D/g, "");
+    const error = datePrefixError(digits);
+    if (error && !deleting) {
+      el.value = previous;
+      el.setSelectionRange(start, end);
+      showToast(error);
+      return;
+    }
+    if (!deleting) {
+      const pos = el.selectionStart;
+      const count = el.value.slice(0, pos).replace(/\D/g, "").length;
+      const formatted = formatAutoDateTime(digits);
+      if (el.value !== formatted) {
+        el.value = formatted;
+        const cursor = formatAutoDateTime(digits.slice(0, count)).length;
+        el.setSelectionRange(cursor, cursor);
+      }
+    }
+    previous = el.value;
+    preview();
+  });
+});
+function valid() {
+  const start = r("start"), end = r("end");
+  start.setCustomValidity(dateTimeError(start.value));
+  end.setCustomValidity(dateTimeError(end.value));
+  if (!start.reportValidity() || !end.reportValidity()) return false;
+  const key = value => value.replace(/^(\d{2})\.(\d{2})\.(\d{4}) /, "$3$2$1");
+  if (start.value && end.value && key(end.value) < key(start.value)) {
+    end.setCustomValidity("Окончание не может быть раньше начала. Проверьте обе даты.");
+    return end.reportValidity();
+  }
+  return true;
+}
+async function copy(){try{await navigator.clipboard.writeText(report());}catch(_){const t=document.createElement('textarea');t.value=report();document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok){showToast('Не удалось скопировать отчет');return;}}showToast('Отчет скопирован для отправки');}
+r('copy').onclick=()=>{if(valid())copy();};r('share').onclick=async()=>{if(!valid())return;const text=report();if(window.AndroidBridge?.shareSystem)return window.AndroidBridge.shareSystem(text);if(window.AndroidBridge?.shareText)return window.AndroidBridge.shareText(text);if(navigator.share){try{await navigator.share({title:'Отчет РИР',text});return;}catch(e){if(e.name==='AbortError')return;}}await copy();};
+r('clear').onclick=()=>{for(const id of ['field','pad','well','pr','pstop','vPlan','vFact','material','vol','dens','start','end','approach','comment']){r(id).value='';r(id).setCustomValidity('');}preview();showToast('Поля очищены');};
+$('rir_panel').addEventListener('input',preview);$('rir_panel').addEventListener('change',preview);
+for(const id of ['main','rir'])$('tab_'+id).onclick=()=>{for(const name of ['main','rir']){$(name+'_panel').hidden=name!==id;$('tab_'+name).setAttribute('aria-selected',String(name===id));}preview();};preview();
 })();
 </script></body></html>
